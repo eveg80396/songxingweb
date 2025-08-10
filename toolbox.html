@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>实修工具箱 - 松了醒了</title>
+    <style>
+        /* 全局设计系统 */
+        :root {
+            --bg-color: #F8F5F2; /* 柔和的米白/亚麻色背景 */
+            --text-color: #3C3633; /* 温暖的深棕色文字 */
+            --primary-color: #6A8A82; /* 宁静的鼠尾草绿/水绿色 */
+            --accent-color: #B4A582; /* 淡雅的金色/沙色点缀 */
+            --font-serif: 'Georgia', 'Times New Roman', 'Source Han Serif CN', 'Songti SC', serif;
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            --border-radius: 8px; /* 全局圆角 */
+            --transition-speed: 0.3s; /* 全局过渡动画速度 */
+        }
+
+        /* 全局样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* 导航栏样式 */
+        nav {
+            position: sticky;
+            top: 0;
+            background: rgba(248, 245, 242, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(106, 138, 130, 0.1);
+        }
+
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color var(--transition-speed) ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: width var(--transition-speed) ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* 主容器样式 */
+        main {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* 页面标题区 */
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-header h1 {
+            font-family: var(--font-serif);
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--text-color);
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            color: var(--text-color);
+            opacity: 0.8;
+        }
+
+        /* 筛选器样式 */
+        .filters {
+            margin-bottom: 3rem;
+        }
+
+        .filter-group {
+            margin-bottom: 2rem;
+        }
+
+        .filter-group h3 {
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--text-color);
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: white;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 0.5rem 1.5rem;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 500;
+            transition: all var(--transition-speed) ease;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* 练习网格样式 */
+        .practice-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .practice-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: all var(--transition-speed) ease;
+            cursor: pointer;
+        }
+
+        .practice-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .practice-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-family: var(--font-serif);
+            position: relative;
+        }
+
+        .practice-image::after {
+            content: '▶';
+            position: absolute;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .practice-content {
+            padding: 1.5rem;
+        }
+
+        .practice-content h3 {
+            font-family: var(--font-serif);
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+
+        .practice-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-color);
+            opacity: 0.7;
+        }
+
+        .practice-type {
+            background: var(--accent-color);
+            color: white;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        /* 模态窗口样式 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-title {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            color: var(--text-color);
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-color);
+            opacity: 0.7;
+        }
+
+        .close-btn:hover {
+            opacity: 1;
+        }
+
+        .player-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .play-btn {
+            width: 60px;
+            height: 60px;
+            background: var(--primary-color);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all var(--transition-speed) ease;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.1);
+            background: #5a7a72;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: #e0e0e0;
+            border-radius: 2px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary-color);
+            width: 0%;
+            transition: width 0.1s ease;
+        }
+
+        /* 页脚样式 */
+        footer {
+            background: var(--text-color);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: color var(--transition-speed) ease;
+        }
+
+        .social-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .filter-buttons {
+                gap: 0.5rem;
+            }
+
+            .filter-btn {
+                padding: 0.4rem 1rem;
+                font-size: 0.9rem;
+            }
+
+            .practice-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav>
+        <a href="index.html" class="logo">松了醒了</a>
+        <ul class="nav-links">
+            <li><a href="index.html">首页</a></li>
+            <li><a href="toolbox.html">实修工具箱</a></li>
+            <li><a href="courses.html">深度行持</a></li>
+            <li><a href="about.html">我的修行路</a></li>
+        </ul>
+    </nav>
+
+    <!-- 主容器 -->
+    <main>
+        <!-- 页面标题 -->
+        <header class="page-header">
+            <h1>实修工具箱</h1>
+            <p>在这里找到适合你当下的练习</p>
+        </header>
+
+        <!-- 筛选器 -->
+        <div class="filters">
+            <div class="filter-group">
+                <h3>按时长</h3>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="duration" data-value="3">3分钟</button>
+                    <button class="filter-btn" data-filter="duration" data-value="10">10分钟</button>
+                    <button class="filter-btn" data-filter="duration" data-value="20">20分钟+</button>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <h3>按场景</h3>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="scene" data-value="morning">晨起唤醒</button>
+                    <button class="filter-btn" data-filter="scene" data-value="work">工作减压</button>
+                    <button class="filter-btn" data-filter="scene" data-value="sleep">辅助睡眠</button>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <h3>按形式</h3>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="type" data-value="audio">音频</button>
+                    <button class="filter-btn" data-filter="type" data-value="video">视频</button>
+                    <button class="filter-btn" data-filter="type" data-value="text">图文</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 练习网格 -->
+        <div class="practice-grid">
+            <div class="practice-card" data-duration="3" data-scene="morning" data-type="audio">
+                <div class="practice-image">溪流观想</div>
+                <div class="practice-content">
+                    <h3>溪流观想</h3>
+                    <p>跟随溪流的声音，让思绪如流水般自然流淌</p>
+                    <div class="practice-meta">
+                        <div class="practice-duration">
+                            <span>⏱️ 3分钟</span>
+                        </div>
+                        <div class="practice-type">音频</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="practice-card" data-duration="10" data-scene="work" data-type="audio">
+                <div class="practice-image">呼吸觉察</div>
+                <div class="practice-content">
+                    <h3>呼吸觉察</h3>
+                    <p>专注于呼吸的节奏，找回内在的平静与专注</p>
+                    <div class="practice-meta">
+                        <div class="practice-duration">
+                            <span>⏱️ 10分钟</span>
+                        </div>
+                        <div class="practice-type">音频</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="practice-card" data-duration="20" data-scene="sleep" data-type="audio">
+                <div class="practice-image">深度放松</div>
+                <div class="practice-content">
+                    <h3>深度放松</h3>
+                    <p>全身心放松练习，为优质睡眠做准备</p>
+                    <div class="practice-meta">
+                        <div class="practice-duration">
+                            <span>⏱️ 20分钟</span>
+                        </div>
+                        <div class="practice-type">音频</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="practice-card" data-duration="3" data-scene="morning" data-type="video">
+                <div class="practice-image">晨光冥想</div>
+                <div class="practice-content">
+                    <h3>晨光冥想</h3>
+                    <p>在晨光中开始新的一天，充满能量与希望</p>
+                    <div class="practice-meta">
+                        <div class="practice-duration">
+                            <span>⏱️ 3分钟</span>
+                        </div>
+                        <div class="practice-type">视频</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="practice-card" data-duration="10" data-scene="work" data-type="text">
+                <div class="practice-image">正念行走</div>
+                <div class="practice-content">
+                    <h3>正念行走</h3>
+                    <p>在行走中培养正念，让每一步都充满觉知</p>
+                    <div class="practice-meta">
+                        <div class="practice-duration">
+                            <span>⏱️ 10分钟</span>
+                        </div>
+                        <div class="practice-type">图文</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="practice-card" data-duration="20" data-scene="sleep" data-type="audio">
+                <div class="practice-image">月光沐浴</div>
+                <div class="practice-content">
+                    <h3>月光沐浴</h3>
+                    <p>在月光的温柔中，让身心得到完全的休息</p>
+                    <div class="practice-meta">
+                        <div class="practice-duration">
+                            <span>⏱️ 20分钟</span>
+                        </div>
+                        <div class="practice-type">音频</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 模态播放器 -->
+    <div class="modal" id="player-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modal-title">练习标题</h3>
+                <button class="close-btn" id="close-modal">&times;</button>
+            </div>
+            <div class="player-controls">
+                <button class="play-btn" id="modal-play-btn">▶</button>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <p id="modal-description">练习描述...</p>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="footer-content">
+            <div class="copyright">
+                <p>&copy; 2024 松了醒了. 保留所有权利.</p>
+            </div>
+            <div class="social-links">
+                <a href="#" title="微信">📱</a>
+                <a href="#" title="微博">📧</a>
+                <a href="#" title="邮箱">✉️</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 筛选功能
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const practiceCards = document.querySelectorAll('.practice-card');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const filterType = this.dataset.filter;
+                const filterValue = this.dataset.value;
+                
+                // 移除同组其他按钮的active状态
+                const sameGroup = document.querySelectorAll(`[data-filter="${filterType}"]`);
+                sameGroup.forEach(btn => btn.classList.remove('active'));
+                
+                // 添加当前按钮的active状态
+                this.classList.add('active');
+                
+                // 筛选卡片
+                filterCards();
+            });
+        });
+
+        function filterCards() {
+            const activeFilters = {};
+            
+            // 获取所有激活的筛选条件
+            document.querySelectorAll('.filter-btn.active').forEach(btn => {
+                const type = btn.dataset.filter;
+                const value = btn.dataset.value;
+                if (!activeFilters[type]) {
+                    activeFilters[type] = [];
+                }
+                activeFilters[type].push(value);
+            });
+            
+            // 应用筛选
+            practiceCards.forEach(card => {
+                let shouldShow = true;
+                
+                Object.keys(activeFilters).forEach(filterType => {
+                    const cardValue = card.dataset[filterType];
+                    if (!activeFilters[filterType].includes(cardValue)) {
+                        shouldShow = false;
+                    }
+                });
+                
+                card.style.display = shouldShow ? 'block' : 'none';
+            });
+        }
+
+        // 模态播放器功能
+        const modal = document.getElementById('player-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalDescription = document.getElementById('modal-description');
+        const closeModal = document.getElementById('close-modal');
+        const modalPlayBtn = document.getElementById('modal-play-btn');
+        const progressFill = document.getElementById('progress-fill');
+
+        // 点击卡片打开模态
+        practiceCards.forEach(card => {
+            card.addEventListener('click', function() {
+                const title = this.querySelector('h3').textContent;
+                const description = this.querySelector('p').textContent;
+                
+                modalTitle.textContent = title;
+                modalDescription.textContent = description;
+                
+                modal.style.display = 'flex';
+            });
+        });
+
+        // 关闭模态
+        closeModal.addEventListener('click', function() {
+            modal.style.display = 'none';
+        });
+
+        // 点击模态背景关闭
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+
+        // 播放按钮功能
+        let isPlaying = false;
+        let progress = 0;
+
+        modalPlayBtn.addEventListener('click', function() {
+            if (!isPlaying) {
+                this.textContent = '⏸️';
+                isPlaying = true;
+                simulateProgress();
+            } else {
+                this.textContent = '▶';
+                isPlaying = false;
+            }
+        });
+
+        function simulateProgress() {
+            if (isPlaying && progress < 100) {
+                progress += 1;
+                progressFill.style.width = progress + '%';
+                setTimeout(simulateProgress, 100);
+            } else if (progress >= 100) {
+                isPlaying = false;
+                modalPlayBtn.textContent = '▶';
+                progress = 0;
+                progressFill.style.width = '0%';
+            }
+        }
+    </script>
+</body>
+</html> 

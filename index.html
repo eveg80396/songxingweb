@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>松了醒了 - 融入生活的修行法门</title>
+    <style>
+        /* 全局设计系统 */
+        :root {
+            --bg-color: #F8F5F2; /* 柔和的米白/亚麻色背景 */
+            --text-color: #3C3633; /* 温暖的深棕色文字 */
+            --primary-color: #6A8A82; /* 宁静的鼠尾草绿/水绿色 */
+            --accent-color: #B4A582; /* 淡雅的金色/沙色点缀 */
+            --font-serif: 'Georgia', 'Times New Roman', 'Source Han Serif CN', 'Songti SC', serif;
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            --border-radius: 8px; /* 全局圆角 */
+            --transition-speed: 0.3s; /* 全局过渡动画速度 */
+        }
+
+        /* 全局样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* 导航栏样式 */
+        nav {
+            position: sticky;
+            top: 0;
+            background: rgba(248, 245, 242, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(106, 138, 130, 0.1);
+        }
+
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color var(--transition-speed) ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: width var(--transition-speed) ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* 主屏英雄区样式 */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(rgba(106, 138, 130, 0.3), rgba(106, 138, 130, 0.3)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="%23F8F5F2" opacity="0.1"/></pattern></defs><rect width="100%" height="100%" fill="%23F8F5F2"/><rect width="100%" height="100%" fill="url(%23grain)"/></svg>');
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            font-family: var(--font-serif);
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            letter-spacing: 0.05em;
+            color: var(--text-color);
+        }
+
+        .play-button {
+            width: 120px;
+            height: 120px;
+            background: var(--primary-color);
+            border: none;
+            border-radius: 50%;
+            margin: 2rem auto;
+            cursor: pointer;
+            transition: all var(--transition-speed) ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(106, 138, 130, 0.3);
+        }
+
+        .play-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 30px rgba(106, 138, 130, 0.4);
+        }
+
+        .play-button svg {
+            width: 40px;
+            height: 40px;
+            fill: white;
+            margin-left: 5px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-color);
+            opacity: 0.8;
+            margin-top: 1rem;
+        }
+
+        /* 模块样式 */
+        section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section h2 {
+            font-family: var(--font-serif);
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--text-color);
+        }
+
+        /* 实修工具箱入口 */
+        .gateways {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .gateway-card {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            color: var(--text-color);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: all var(--transition-speed) ease;
+            text-align: center;
+        }
+
+        .gateway-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .gateway-card h3 {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .gateway-card p {
+            color: var(--text-color);
+            opacity: 0.8;
+        }
+
+        /* 关于我入口 */
+        .about-intro {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-top: 2rem;
+        }
+
+        .about-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            border-radius: var(--border-radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+        }
+
+        .about-content h2 {
+            text-align: left;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-content p {
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: var(--border-radius);
+            font-weight: 500;
+            transition: all var(--transition-speed) ease;
+        }
+
+        .cta-button:hover {
+            background: #5a7a72;
+            transform: translateY(-2px);
+        }
+
+        /* 学员感言 */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .testimonial {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+
+        .testimonial::before {
+            content: '"';
+            font-family: var(--font-serif);
+            font-size: 4rem;
+            color: var(--primary-color);
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            opacity: 0.3;
+        }
+
+        .testimonial blockquote {
+            font-style: italic;
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+
+        .testimonial-author {
+            font-weight: 500;
+            color: var(--primary-color);
+        }
+
+        /* 页脚样式 */
+        footer {
+            background: var(--text-color);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: color var(--transition-speed) ease;
+        }
+
+        .social-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .about-intro {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav>
+        <a href="index.html" class="logo">松了醒了</a>
+        <ul class="nav-links">
+            <li><a href="index.html">首页</a></li>
+            <li><a href="toolbox.html">实修工具箱</a></li>
+            <li><a href="courses.html">深度行持</a></li>
+            <li><a href="about.html">我的修行路</a></li>
+        </ul>
+    </nav>
+
+    <!-- 主屏英雄区 -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1>给自己三分钟，现在就开始</h1>
+            <button class="play-button">
+                <svg viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z"/>
+                </svg>
+            </button>
+            <p>松了，就醒了 - 融入生活的修行法门</p>
+        </div>
+    </header>
+
+    <!-- 模块一：实修工具箱入口 -->
+    <section>
+        <h2>开启你的练习</h2>
+        <div class="gateways">
+            <a href="toolbox.html" class="gateway-card">
+                <h3>引导音频</h3>
+                <p>专业的语音引导，带你进入宁静的内心世界</p>
+            </a>
+            <a href="toolbox.html" class="gateway-card">
+                <h3>呼吸练习</h3>
+                <p>通过呼吸调节，找回内在的平静与力量</p>
+            </a>
+            <a href="toolbox.html" class="gateway-card">
+                <h3>睡眠冥想</h3>
+                <p>深度放松身心，享受高质量的睡眠时光</p>
+            </a>
+        </div>
+    </section>
+
+    <!-- 模块二：关于我入口 -->
+    <section>
+        <div class="about-intro">
+            <div class="about-image">
+                修行者照片
+            </div>
+            <div class="about-content">
+                <h2>我是谁？</h2>
+                <p>我是一名修行者，在禅修的道路上已经走了十多年。从最初的焦虑不安，到现在的内心宁静，我深深体会到"松了，就醒了"这句话的真谛。</p>
+                <p>通过多年的实修经验，我希望能将这份宁静与智慧传递给更多的人，让每个人都能在生活中找到内心的平静。</p>
+                <a href="about.html" class="cta-button">了解我的修行路</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 模块三：学员感言 -->
+    <section>
+        <h2>同行的声音</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial">
+                <blockquote>
+                    通过每天的练习，我学会了如何在忙碌的生活中保持内心的平静。现在即使面对压力，我也能从容应对。
+                </blockquote>
+                <div class="testimonial-author">— 李明，上班族</div>
+            </div>
+            <div class="testimonial">
+                <blockquote>
+                    睡眠质量得到了显著改善，不再被失眠困扰。这些练习真的改变了我的生活。
+                </blockquote>
+                <div class="testimonial-author">— 王芳，教师</div>
+            </div>
+            <div class="testimonial">
+                <blockquote>
+                    刚开始练习时觉得很困难，但坚持下来后发现，内心的变化是潜移默化的，现在整个人都更加平和了。
+                </blockquote>
+                <div class="testimonial-author">— 张伟，学生</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="footer-content">
+            <div class="copyright">
+                <p>&copy; 2025 松了醒了. 保留所有权利.</p>
+            </div>
+            <div class="social-links">
+                <a href="#" title="微信">📱</a>
+                <a href="#" title="微博">📧</a>
+                <a href="#" title="邮箱">✉️</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 播放按钮点击事件
+        document.querySelector('.play-button').addEventListener('click', function() {
+            alert('开始播放引导音频...');
+        });
+
+        // 平滑滚动效果
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html> 
